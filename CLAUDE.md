@@ -6,6 +6,7 @@ REST API for a personal media list. Each feature folder in `src/` is layered rou
 
 - `PRD.md`: product scope, business rules, agreed changes and open questions. Read it before adding a feature or changing what an endpoint accepts, returns or stores.
 - `ROADMAP.md`: read it when choosing the next task.
+- `specs/`: feature specifications. Read a feature's spec before planning, building or changing that feature.
 
 ## Reuse
 
