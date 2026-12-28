@@ -177,12 +177,19 @@ paths:
       description: |
         - Shows only your own items, newest first by default.
         - `sort=rating` shows ratings from 5 down to 1, then the items without a rating. Items with the same rating, and items without one, are newest first.
+        - `type` and `status` work alone or together. With both, an item is shown only if it matches both.
+        - `totalItems` and `totalPages` count only the items that match the filters.
         - An unknown query parameter is ignored: the answer is still a 200.
         - A page after the last one has an empty `items`.
       operationId: listMedia
       security:
         - session: []
       parameters:
+        - name: type
+          in: query
+          description: Show only the items of this type. An empty or repeated `type` gives a 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Show only the items with this status.

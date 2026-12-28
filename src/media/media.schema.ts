@@ -29,6 +29,7 @@ export const updateMediaSchema = z
   });
 
 export const listMediaQuerySchema = z.object({
+  type: mediaTypeSchema.optional(),
   status: mediaStatusSchema.optional(),
   sort: z.enum(["rating"]).optional(),
   page: z.coerce.number().int().min(1).default(1),

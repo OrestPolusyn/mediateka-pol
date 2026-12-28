@@ -10,7 +10,7 @@ It is a learning project with fictional data. Its users are people who track the
 
 - **Account:** register, log in, log out, see the current user.
 - **Media items:** create, view, update and delete an item with a title, a type and a status, plus a rating once it is completed.
-- **List:** page through your own items, newest first or sorted by rating, and filter them by status.
+- **List:** page through your own items, newest first or sorted by rating, and filter them by type, by status or by both.
 - **API documentation:** a page at `/docs`, open to everyone, that describes every endpoint and sends requests, for example as the demo user.
 
 ## Business rules
@@ -46,7 +46,6 @@ It is a learning project with fictional data. Its users are people who track the
 ## Agreed changes, not implemented yet
 
 - **Clear a rating:** the user can remove the rating of a completed item and keep it completed. Today `rating: null` gives a 400.
-- **Filter by type:** the list can be filtered by type, alone or together with status. Today `?type=` is ignored.
 
 ## Out of scope
 
