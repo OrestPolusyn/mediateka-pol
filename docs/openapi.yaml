@@ -175,7 +175,8 @@ paths:
       tags: [Media]
       summary: List your items
       description: |
-        - Shows only your own items, newest first.
+        - Shows only your own items, newest first by default.
+        - `sort=rating` shows ratings from 5 down to 1, then the items without a rating. Items with the same rating, and items without one, are newest first.
         - An unknown query parameter is ignored: the answer is still a 200.
         - A page after the last one has an empty `items`.
       operationId: listMedia
@@ -187,6 +188,12 @@ paths:
           description: Show only the items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: The order of the list. Leave it out for newest first. An empty or repeated `sort` gives a 400.
+          schema:
+            type: string
+            enum: [rating]
         - name: page
           in: query
           description: The page number, starting at 1.

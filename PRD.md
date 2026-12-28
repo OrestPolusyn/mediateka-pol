@@ -10,7 +10,7 @@ It is a learning project with fictional data. Its users are people who track the
 
 - **Account:** register, log in, log out, see the current user.
 - **Media items:** create, view, update and delete an item with a title, a type and a status, plus a rating once it is completed.
-- **List:** page through your own items, newest first, and filter them by status.
+- **List:** page through your own items, newest first or sorted by rating, and filter them by status.
 - **API documentation:** a page at `/docs`, open to everyone, that describes every endpoint and sends requests, for example as the demo user.
 
 ## Business rules
@@ -41,6 +41,7 @@ It is a learning project with fictional data. Its users are people who track the
 ### List
 
 - A page has 20 items by default and at most 100.
+- Sorting by rating goes from 5 down to 1, then the items without a rating. Items with the same rating, and items without one, are newest first.
 
 ## Agreed changes, not implemented yet
 
