@@ -52,7 +52,7 @@ It is a learning project with fictional data. Its users are people who track the
 - Password recovery and account deletion.
 - More statuses, such as "dropped" or "on hold".
 - A history of repeated completions.
-- Search, a choice of sort order, and extra fields such as author, year or notes.
+- Search and extra fields such as author, year or notes.
 - A trash bin for deleted items.
 
 ## Open questions
