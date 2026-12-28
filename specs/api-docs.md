@@ -4,7 +4,7 @@ Business rules are in `PRD.md`. This file refers to them and does not repeat the
 
 ## Goal
 
-A person who uses the API through `curl` or another HTTP client can learn every endpoint, its rules and its errors from one page, without reading the code. The description stays true to the code as the API changes.
+A person who uses the API through `curl` or another HTTP client can learn every endpoint, its rules and its errors from one page, without reading the code, and can try a request there. The description stays true to the code as the API changes.
 
 **Description** below means `docs/openapi.yaml`. **Page** means the Swagger UI page that shows it.
 
@@ -16,7 +16,8 @@ Done when:
 
 - `/docs` shows the description to anyone, with no session.
 - `/docs` is available in every environment, production included.
-- The page is read-only: a reader cannot send a request to the API from it.
+- A reader can log in as the demo user from the page. The login example holds the demo user's email and password, production included.
+- After that login, a reader can send every described request from the page as the demo user, including the ones that change or delete data, and see the real response.
 - The page opens without internet access when the server runs locally.
 
 ### Description
@@ -26,7 +27,7 @@ Done when:
 - The text is in English.
 - Every account and media endpoint is described as it works today. `/docs` itself is not listed.
 - Every endpoint lists each error it can return out of 400, 401, 404 and 409, with an example of each. The examples quote the messages that the API returns.
-- The 500 error and the rare errors of any request with a body, such as 413 and 415, are described once, for the whole API.
+- The 500 error and the errors of any request with a body, such as 400 for malformed JSON, 413 and 415, are described once, for the whole API. An endpoint lists its own 400 only if it validates its input.
 - Every rule in "Business rules" in `PRD.md` that affects a request or a response, and that the fields alone do not show, has a short explanation at the endpoint it affects. For example: a rating is allowed only for a completed item.
 
 ### Staying in step with the code
@@ -53,6 +54,8 @@ Done when:
 | A response changes and the description does not              | `npm test` passes; the rule in `CLAUDE.md` is the only safeguard         |
 | The language of the error messages changes                   | The examples change together with the code                               |
 | A client wants the description as a file                     | The server offers only the page; the file is available in the repository |
+| A request sent from the page changes data                    | The change is real, as with any other HTTP client                        |
+| The demo user does not exist in the database                 | The page shows the 401 that the API returns at login                     |
 | A request has an unknown query parameter                     | The description says that the parameter is ignored                       |
 | A request body has an unknown field                          | The description says that the response is a 400                          |
 | A request names another user's item                          | The description says that the response is a 404, as for a missing item   |
